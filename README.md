@@ -1,23 +1,62 @@
-# Development
+# 03-admin-todos
 
-Pasos para levantar la app en desarrollo
+Administrador de tareas con Prisma/PostgreSQL, REST y Server Actions; carrito con cookies.
 
-1. Levantar la base de datos
+## Stack
 
+- Next.js 16.2.9
+- React 19.2.4
+- TypeScript 5
+- Tailwind CSS 4
+- Prisma 7.8.0
+- Yup 1.7.1
+
+## Arquitectura
+
+- Dos vías de mutación comparables: route handlers (REST) y Server Actions.
+- Validación con Yup.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `app/dashboard/` | rest-todos, server-todos, cookies, products, cart |
+| `app/api/` | todos (REST), seed |
+| `app/todos/` | actions, helpers, componentes |
+| `app/shopping-cart/` | Carrito en cookies |
+| `lib/prisma.ts` | Cliente Prisma |
+| `prisma/` | Esquema, migraciones, seed |
+
+## Puesta en marcha
+
+```bash
+pnpm install
+pnpm exec prisma migrate dev
+pnpm run dev
 ```
-docker compose up -d
-```
 
-2. Renombrar el .env.template a .env
-3. Reemplazar las variables de entorno
-4. Ejecutar el comando `pnpm install`
-5. Ejecutar pnpm dlx prisma migrate dev
-6. Ejecutar el SEED para [crear la base de datos local](localhost:3000/api/seed)
+### Variables de entorno
 
-# Prisma commands
+Usadas por el código:
 
-```
-pnpm exec prisma init
-pnpm dlx prisma migrate dev --name init
-pnpm dlx prisma generate
-```
+- `DATABASE_URL`
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `pnpm run dev` | `next dev` |
+| `pnpm run build` | `next build` |
+| `pnpm start` | `next start` |
+| `pnpm run lint` | `eslint` |
+| `pnpm run postinstall` | `prisma generate` |
+
+## Extras
+
+- Crear migración: `pnpm exec prisma migrate dev --name <nombre>`
+- Generar cliente: `pnpm exec prisma generate`
+
+## Notas
+
+- No hay `.env.template`: definir `DATABASE_URL` en `.env` de acuerdo con `docker-compose.yaml`.
+- Seed: `http://localhost:3000/api/seed`.
